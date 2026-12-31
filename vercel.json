@@ -4,21 +4,21 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": ".",
-  "rewrites": [
-    { "source": "/", "destination": "/frontend/landing.html" },
-    { "source": "/login", "destination": "/frontend/login.html" },
-    { "source": "/register", "destination": "/frontend/register.html" },
-    { "source": "/app", "destination": "/frontend/index.html" },
-    { "source": "/static/(.*)", "destination": "/frontend/$1" },
-    { "source": "/auth/(.*)", "destination": "https://dodo-ai-backend.onrender.com/auth/$1" },
-    { "source": "/chat(.*)", "destination": "https://dodo-ai-backend.onrender.com/chat$1" },
-    { "source": "/tasks(.*)", "destination": "https://dodo-ai-backend.onrender.com/tasks$1" },
-    { "source": "/approvals(.*)", "destination": "https://dodo-ai-backend.onrender.com/approvals$1" },
-    { "source": "/memory(.*)", "destination": "https://dodo-ai-backend.onrender.com/memory$1" },
-    { "source": "/tools(.*)", "destination": "https://dodo-ai-backend.onrender.com/tools$1" },
-    { "source": "/agents(.*)", "destination": "https://dodo-ai-backend.onrender.com/agents$1" },
-    { "source": "/settings(.*)", "destination": "https://dodo-ai-backend.onrender.com/settings$1" },
-    { "source": "/files(.*)", "destination": "https://dodo-ai-backend.onrender.com/files$1" },
-    { "source": "/health(.*)", "destination": "https://dodo-ai-backend.onrender.com/health$1" }
+  "routes": [
+    { "src": "^/$", "dest": "/frontend/landing.html" },
+    { "src": "^/login$", "dest": "/frontend/login.html" },
+    { "src": "^/register$", "dest": "/frontend/register.html" },
+    { "src": "^/app$", "dest": "/frontend/index.html" },
+    { "src": "^/static/(.*)$", "dest": "/frontend/$1" },
+    { "src": "^/auth/(.*)$", "dest": "https://dodo-ai-backend.onrender.com/auth/$1" },
+    { "src": "^/chat(.*)$", "dest": "https://dodo-ai-backend.onrender.com/chat$1" },
+    { "src": "^/tasks(.*)$", "dest": "https://dodo-ai-backend.onrender.com/tasks$1" },
+    { "src": "^/approvals(.*)$", "dest": "https://dodo-ai-backend.onrender.com/approvals$1" },
+    { "src": "^/memory(.*)$", "dest": "https://dodo-ai-backend.onrender.com/memory$1" },
+    { "src": "^/tools(.*)$", "dest": "https://dodo-ai-backend.onrender.com/tools$1" },
+    { "src": "^/agents(.*)$", "dest": "https://dodo-ai-backend.onrender.com/agents$1" },
+    { "src": "^/settings(.*)$", "dest": "https://dodo-ai-backend.onrender.com/settings$1" },
+    { "src": "^/files(.*)$", "dest": "https://dodo-ai-backend.onrender.com/files$1" },
+    { "src": "^/health(.*)$", "dest": "https://dodo-ai-backend.onrender.com/health$1" }
   ]
 }

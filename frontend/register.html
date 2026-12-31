@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — DoDo AI</title>
+    <link rel="stylesheet" href="/static/css/landing.css?v=16" />
+    <style>
+      .auth-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+      .auth-left {
+        background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.25), transparent 60%), #050510;
+        color: #f8fafc;
+        padding: 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid var(--border);
+      }
+      .auth-left .logo, .auth-left h2 { color: #f8fafc; }
+      .auth-right { padding: 48px 24px; display: flex; align-items: center; justify-content: center; }
+      .auth-card {
+        width: 100%;
+        max-width: 400px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 32px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+      }
+      .auth-input {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--graphite);
+        color: var(--white);
+        font-size: 14px;
+      }
+      .auth-input:focus { outline: 2px solid var(--cyan); border-color: transparent; }
+      .auth-input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px #0d0d1f inset !important;
+        -webkit-text-fill-color: #f8fafc !important;
+      }
+      @media (max-width: 860px) { .auth-split { grid-template-columns: 1fr; } .auth-left { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="auth-split">
+      <div class="auth-left">
+        <a href="/" class="logo" style="font-size:20px">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M5 7h8a7 7 0 0 1 0 14H5V7z" stroke="#22D3EE" stroke-width="2.8"/>
+            <path d="M14 11h8a7 7 0 0 1 0 14h-8V11z" stroke="#A855F7" stroke-width="2.8"/>
+          </svg>
+          <span>DoDo AI</span>
+        </a>
+        <div style="text-align:center">
+          <svg class="aurora-core" width="240" height="240" viewBox="0 0 360 360" aria-hidden="true">
+            <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#6366F1" stroke-width="2" transform="rotate(-30 180 180)" opacity="0.65"/>
+            <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#A855F7" stroke-width="2" transform="rotate(30 180 180)" opacity="0.65"/>
+            <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#22D3EE" stroke-width="2" transform="rotate(90 180 180)" opacity="0.65"/>
+            <circle cx="180" cy="180" r="24" fill="#6366F1"/>
+          </svg>
+          <h2 style="font-size:26px;margin:12px 0 8px">One request. <span class="grad-text">Seven minds.</span></h2>
+          <p style="color:var(--muted);font-size:14px;max-width:360px;margin:0 auto">Create your account to launch your local-first multi-agent workspace.</p>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">© DoDo AI — Aurora Intelligence Workspace</div>
+      </div>
+
+      <div class="auth-right">
+        <div class="auth-card">
+          <h1 style="font-size:24px;margin:0 0 6px">Create Account</h1>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 22px">Start your autonomous AI workspace</p>
+          <div id="err-box" style="display:none;background:rgba(220,38,38,0.15);color:#fca5a5;padding:10px;border-radius:8px;font-size:13px;margin-bottom:14px"></div>
+          <form id="reg-form">
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Full name</label>
+              <input id="full_name" type="text" required minlength="2" class="auth-input" placeholder="Your Name" />
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Email address</label>
+              <input id="email" type="email" required class="auth-input" placeholder="you@example.com" />
+            </div>
+            <div style="margin-bottom:12px">
+              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Password (min 6 chars)</label>
+              <input id="password" type="password" required minlength="6" class="auth-input" placeholder="••••••••" />
+            </div>
+            <div style="margin-bottom:18px">
+              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Confirm password</label>
+              <input id="confirm_password" type="password" required minlength="6" class="auth-input" placeholder="••••••••" />
+            </div>
+            <button id="reg-btn" type="submit" class="btn-pill" style="width:100%;text-align:center;padding:11px">Create Account</button>
+          </form>
+          <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:13px">
+            <a href="/login" style="color:var(--cyan);text-decoration:none;font-weight:600">Sign In</a>
+            <a href="/" style="color:var(--muted);text-decoration:none">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.getElementById("reg-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("err-box");
+        const btn = document.getElementById("reg-btn");
+        errBox.style.display = "none";
+        const pw = document.getElementById("password").value;
+        const cpw = document.getElementById("confirm_password").value;
+        if (pw !== cpw) {
+          errBox.textContent = "Passwords do not match.";
+          errBox.style.display = "block";
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Creating account...";
+        try {
+          const res = await fetch("/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              full_name: document.getElementById("full_name").value,
+              email: document.getElementById("email").value,
+              password: pw,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Registration failed");
+          window.location.href = "/login";
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.style.display = "block";
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+        }
+      };
+    </script>
+  </body>
+</html>

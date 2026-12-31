@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DoDo AI — Aurora Intelligence</title>
+    <link rel="stylesheet" href="/static/css/landing.css?v=15" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a href="#top" class="logo">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M5 7h8a7 7 0 0 1 0 14H5V7z" stroke="#22D3EE" stroke-width="2.6"/>
+            <path d="M14 11h8a7 7 0 0 1 0 14h-8V11z" stroke="#A855F7" stroke-width="2.6"/>
+          </svg>
+          <span>DoDo AI</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#agents">Agents</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#technology">Technology</a>
+        </nav>
+        <div style="display:flex;gap:10px;align-items:center">
+          <a href="/login" class="btn-outline" style="padding:8px 16px">Sign In</a>
+          <a href="/register" class="btn-pill">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section style="position:relative;overflow:hidden;padding-bottom:24px">
+        <canvas id="neural-stars" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.7"></canvas>
+        <div class="container" style="position:relative;z-index:1">
+          <div class="hero">
+            <div>
+              <div class="tagline">One request. Seven minds. Real results.</div>
+              <h1>Think bigger. Let <span class="grad-text">intelligence</span> take action.</h1>
+              <p>An autonomous AI workforce that understands your goals, coordinates seven specialized agents, executes MCP tools, and delivers verified results.</p>
+              <div class="hero-actions">
+                <a href="/register" class="btn-pill">Get Started</a>
+                <a href="#how-it-works" class="btn-outline">Explore How It Works</a>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:center">
+              <svg width="340" height="340" viewBox="0 0 360 360" aria-label="Aurora Seven-Agent Intelligence Core">
+                <defs>
+                  <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366F1"/>
+                    <stop offset="50%" stop-color="#A855F7"/>
+                    <stop offset="100%" stop-color="#22D3EE"/>
+                  </linearGradient>
+                </defs>
+                <g class="aurora-core">
+                  <circle cx="180" cy="180" r="132" fill="none" stroke="url(#auroraGrad)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.7"/>
+                  <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#6366F1" stroke-width="1.5" transform="rotate(-30 180 180)" opacity="0.55"/>
+                  <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#A855F7" stroke-width="1.5" transform="rotate(30 180 180)" opacity="0.55"/>
+                  <ellipse cx="180" cy="180" rx="132" ry="52" fill="none" stroke="#22D3EE" stroke-width="1.5" transform="rotate(90 180 180)" opacity="0.55"/>
+                </g>
+                <circle cx="180" cy="180" r="38" fill="#141326" stroke="url(#auroraGrad)" stroke-width="2.5"/>
+                <text x="180" y="185" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">DoDo AI</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cap-strip">
+            <div class="cap-item"><div class="cap-num grad-text">07</div><div class="cap-label">Specialized AI Agents</div></div>
+            <div class="cap-item"><div class="cap-num grad-text">09</div><div class="cap-label">Integrated MCP Tools</div></div>
+            <div class="cap-item"><div class="cap-num grad-text">01</div><div class="cap-label">Unified AI Assistant</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="container">
+        <h2 class="sec-title">Aurora <span class="grad-text">Capabilities</span></h2>
+        <p class="sec-sub">Asymmetric architecture built for real autonomous execution.</p>
+        <div class="bento">
+          <div class="bento-card wide"><h3>Autonomous Goal Execution</h3><p>Decomposes complex goals into subtasks, coordinates specialized agents, and verifies every deliverable before completion.</p></div>
+          <div class="bento-card"><h3>Long-Term Memory</h3><p>Persistent Redis memory for user preferences, facts, and task history.</p></div>
+          <div class="bento-card"><h3>MCP Tool Execution</h3><p>Workspace-sandboxed file operations, calculator, date/time, and report generation.</p></div>
+          <div class="bento-card wide"><h3>Multi-Agent Collaboration</h3><p>Supervisor, Planner, Research, Execution, Tool, Verification, and Memory agents orchestrated via LangGraph.</p></div>
+          <div class="bento-card"><h3>Document Intelligence</h3><p>Upload and analyze TXT, CSV, Markdown, JSON, PDF, and DOCX files locally.</p></div>
+          <div class="bento-card"><h3>Scheduled Automation</h3><p>Persistent Redis-backed one-time and recurring schedules (Asia/Kolkata).</p></div>
+          <div class="bento-card"><h3>Intelligent Error Recovery</h3><p>Bounded retries and clear failure reporting without fake success.</p></div>
+          <div class="bento-card"><h3>Human Approval</h3><p>Explicit approval gates before destructive file deletions.</p></div>
+          <div class="bento-card"><h3>Voice Assistance</h3><p>Multilingual speech-to-text and text-to-speech via Web Speech API.</p></div>
+        </div>
+      </section>
+
+      <section id="agents" class="container">
+        <h2 class="sec-title">Seven-Agent <span class="grad-text">Directory</span></h2>
+        <p class="sec-sub">Conceptual showcase of the coordinated workforce.</p>
+        <div class="agent-dir">
+          <div id="agent-list">
+            <div class="agent-row active" data-agent="0"><span>01 — Supervisor</span><span>→</span></div>
+            <div class="agent-row" data-agent="1"><span>02 — Planner</span><span>→</span></div>
+            <div class="agent-row" data-agent="2"><span>03 — Research</span><span>→</span></div>
+            <div class="agent-row" data-agent="3"><span>04 — Execution</span><span>→</span></div>
+            <div class="agent-row" data-agent="4"><span>05 — Tool</span><span>→</span></div>
+            <div class="agent-row" data-agent="5"><span>06 — Verification</span><span>→</span></div>
+            <div class="agent-row" data-agent="6"><span>07 — Memory</span><span>→</span></div>
+          </div>
+          <div class="agent-preview">
+            <div style="font-size:12px;color:var(--cyan);margin-bottom:6px;font-weight:600">CONCEPTUAL SHOWCASE</div>
+            <h3 id="ap-title" style="margin:0 0 8px;font-size:22px">Supervisor Agent</h3>
+            <p id="ap-desc" style="color:var(--muted);margin:0">Understands user intent, selects the optimal execution route, and coordinates specialized agents.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="sec-title">Nine <span class="grad-text">MCP Tools</span></h2>
+        <p class="sec-sub">Workspace-sandboxed tools invoked via Model Context Protocol.</p>
+        <div class="h-scroll">
+          <div class="h-card"><strong>Calculator</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Safe AST math evaluation</div></div>
+          <div class="h-card"><strong>Date & Time</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Live Asia/Kolkata clock</div></div>
+          <div class="h-card"><strong>Read File</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Workspace file reader</div></div>
+          <div class="h-card"><strong>Create File</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Verified file writer</div></div>
+          <div class="h-card"><strong>Search Files</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Glob pattern search</div></div>
+          <div class="h-card"><strong>Generate Report</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Structured Markdown</div></div>
+          <div class="h-card"><strong>Create Task</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Redis task persistence</div></div>
+          <div class="h-card"><strong>List Tasks</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Query active tasks</div></div>
+          <div class="h-card"><strong>Search Memory</strong><div style="font-size:12px;color:var(--muted);margin-top:4px">Redis semantic recall</div></div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="container">
+        <h2 class="sec-title">How It <span class="grad-text">Works</span></h2>
+        <p class="sec-sub">Six-stage verified execution pipeline.</p>
+        <div class="steps-row">
+          <div class="step-pill">01 Understand</div> →
+          <div class="step-pill">02 Plan</div> →
+          <div class="step-pill">03 Collaborate</div> →
+          <div class="step-pill">04 Execute</div> →
+          <div class="step-pill">05 Verify</div> →
+          <div class="step-pill" style="border-color:var(--cyan);color:var(--cyan)">06 Deliver</div>
+        </div>
+      </section>
+
+      <section class="container">
+        <h2 class="sec-title">Illustrative <span class="grad-text">Mission Preview</span></h2>
+        <p class="sec-sub">Conceptual demonstration — not live backend execution.</p>
+        <div class="demo-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-size:12px;color:var(--cyan);font-weight:600">ILLUSTRATIVE DEMO</span>
+            <button id="replay-demo" class="btn-outline" style="padding:5px 12px;font-size:12px">Replay Demo</button>
+          </div>
+          <div style="font-weight:600;margin-bottom:12px">"Generate 20 Python interview questions and save them as a text file."</div>
+          <div id="demo-steps">
+            <div class="demo-step active">1. Goal understood — Multi-step file generation</div>
+            <div class="demo-step">2. Execution plan prepared — 2 subtasks</div>
+            <div class="demo-step">3. Relevant agents selected — Planner, Execution, Tool, Verifier</div>
+            <div class="demo-step">4. MCP tool invoked — <code>write_file</code></div>
+            <div class="demo-step">5. File generated — <strong>python_interview_questions.txt</strong></div>
+            <div class="demo-step">6. Result verified — File existence and content confirmed</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="technology" class="container">
+        <h2 class="sec-title">Technology <span class="grad-text">Stack</span></h2>
+        <p class="sec-sub">100% local-first stack with zero external frontend frameworks.</p>
+        <div class="bento">
+          <div class="bento-card"><h3>Python & FastAPI</h3><p>Async REST APIs, WebSockets, and session security.</p></div>
+          <div class="bento-card"><h3>LangGraph</h3><p>Stateful multi-agent orchestration and conditional routing.</p></div>
+          <div class="bento-card"><h3>Ollama (Qwen 2.5)</h3><p>Local LLM inference without cloud lock-in.</p></div>
+          <div class="bento-card"><h3>Redis</h3><p>Persistent memory, task state, schedules, and sessions.</p></div>
+          <div class="bento-card"><h3>MCP SDK</h3><p>Standardized Model Context Protocol tool server and client.</p></div>
+          <div class="bento-card"><h3>HTML5, CSS3 & Vanilla JS</h3><p>Fast, dependency-free interface with Web Speech API.</p></div>
+        </div>
+      </section>
+
+      <section style="text-align:center">
+        <div class="container">
+          <h2 style="font-size:38px;margin:0 0 10px;letter-spacing:-0.02em">Less instruction. <span class="grad-text">More execution.</span></h2>
+          <p style="color:var(--muted);margin:0 0 24px">Give your AI a goal. Let the agents handle the work.</p>
+          <a href="/register" class="btn-pill">Get Started</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot-inner">
+        <div><strong>DoDo AI</strong> — Autonomous Multi-Agent AI Assistant</div>
+        <div style="display:flex;gap:16px">
+          <a href="#features" style="color:var(--muted);text-decoration:none">Features</a>
+          <a href="#technology" style="color:var(--muted);text-decoration:none">Technology</a>
+          <a href="#top" style="color:var(--muted);text-decoration:none">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const AGENTS = [
+        { title: "Supervisor Agent", desc: "Understands user intent, selects the optimal execution route, and coordinates specialized agents." },
+        { title: "Planner Agent", desc: "Breaks complex goals into ordered subtasks with dependencies and priorities." },
+        { title: "Research Agent", desc: "Retrieves relevant context from Redis memory and authorized sources." },
+        { title: "Execution Agent", desc: "Synthesizes and executes planned actions with DoDo AI's companion personality." },
+        { title: "Tool Agent", desc: "Discovers and invokes workspace-sandboxed MCP tools." },
+        { title: "Verification Agent", desc: "Validates numeric results, file existence, and task completion." },
+        { title: "Memory Agent", desc: "Manages persistent Redis preferences, facts, and task summaries." },
+      ];
+      document.querySelectorAll("#agent-list .agent-row").forEach((row) => {
+        row.onclick = () => {
+          document.querySelectorAll("#agent-list .agent-row").forEach((r) => r.classList.remove("active"));
+          row.classList.add("active");
+          const a = AGENTS[Number(row.dataset.agent)];
+          document.getElementById("ap-title").textContent = a.title;
+          document.getElementById("ap-desc").textContent = a.desc;
+        };
+      });
+      document.getElementById("replay-demo").onclick = () => {
+        const steps = document.querySelectorAll("#demo-steps .demo-step");
+        steps.forEach((s) => s.classList.remove("active"));
+        steps.forEach((s, i) => setTimeout(() => s.classList.add("active"), i * 400));
+      };
+      document.querySelectorAll(".bento-card").forEach((card) => {
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        };
+      });
+      const canvas = document.getElementById("neural-stars");
+      if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = canvas.getContext("2d");
+        let w, h, stars = [];
+        const init = () => {
+          w = canvas.width = canvas.offsetWidth;
+          h = canvas.height = canvas.offsetHeight;
+          stars = Array.from({ length: 45 }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.6,
+            vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+            a: Math.random() * 0.6 + 0.3,
+          }));
+        };
+        const draw = () => {
+          ctx.clearRect(0, 0, w, h);
+          const t = Date.now() * 0.002;
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.x = (s.x + s.vx + w) % w;
+            s.y = (s.y + s.vy + h) % h;
+            const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(t + i));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(34, 211, 238, ${s.a * twinkle})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        };
+        init();
+        window.addEventListener("resize", init);
+        draw();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+frontend/_react_backup/
+backend/
+venv/
+__pycache__/
+workspace/
+.env
+*.pyc

@@ -35,6 +35,8 @@ async def register(req: RegisterRequest, response: Response):
         return {"user": user}
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Registration failed: {exc}")
 
 
 @router.post("/auth/login")
@@ -53,6 +55,8 @@ async def login(req: LoginRequest, response: Response):
         raise HTTPException(status_code=429, detail=str(exc))
     except ValueError as exc:
         raise HTTPException(status_code=401, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Login failed: {exc}")
 
 
 @router.post("/auth/logout")

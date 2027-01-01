@@ -82,12 +82,13 @@
               <input id="email" type="email" required class="auth-input" placeholder="you@example.com" />
             </div>
             <div style="margin-bottom:12px">
-              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Password (min 6 chars)</label>
-              <input id="password" type="password" required minlength="6" class="auth-input" placeholder="••••••••" />
+              <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Password (min 12 chars)</label>
+              <input id="password" type="password" required minlength="12" class="auth-input" placeholder="••••••••••••" />
+              <div id="pw-strength" style="font-size:11px;margin-top:4px;color:#64748b"></div>
             </div>
             <div style="margin-bottom:18px">
               <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px">Confirm password</label>
-              <input id="confirm_password" type="password" required minlength="6" class="auth-input" placeholder="••••••••" />
+              <input id="confirm_password" type="password" required minlength="12" class="auth-input" placeholder="••••••••••••" />
             </div>
             <button id="reg-btn" type="submit" class="btn-pill" style="width:100%;text-align:center;padding:11px">Create Account</button>
           </form>
@@ -99,6 +100,17 @@
       </div>
     </div>
     <script>
+      const pwInput = document.getElementById("password");
+      const pwStrength = document.getElementById("pw-strength");
+      pwInput.addEventListener("input", () => {
+        const v = pwInput.value;
+        if (!v) { pwStrength.textContent = ""; return; }
+        const checks = [v.length >= 12, /[A-Z]/.test(v), /[a-z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v)];
+        const score = checks.filter(Boolean).length;
+        pwStrength.textContent = score === 5 ? "Strong password" : `Strength: ${score}/5 (need 12+ chars, upper, lower, number, symbol)`;
+        pwStrength.style.color = score === 5 ? "#059669" : score >= 3 ? "#D97706" : "#DC2626";
+      });
+
       document.getElementById("reg-form").onsubmit = async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("err-box");
@@ -123,9 +135,16 @@
               password: pw,
             }),
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.detail || "Registration failed");
-          window.location.href = "/login";
+          const rawText = await res.text();
+          let data = {};
+          try { data = JSON.parse(rawText); } catch { data = { detail: rawText || "Registration failed" }; }
+          if (!res.ok) {
+            const msg = Array.isArray(data.detail)
+              ? data.detail.map((d) => d.msg || "Invalid input").join(", ")
+              : (typeof data.detail === "string" ? data.detail : "Registration failed");
+            throw new Error(msg);
+          }
+          window.location.href = "/login?registered=1";
         } catch (err) {
           errBox.textContent = err.message;
           errBox.style.display = "block";

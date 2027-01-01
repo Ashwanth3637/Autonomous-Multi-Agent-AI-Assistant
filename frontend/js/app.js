@@ -291,6 +291,23 @@ if (pmSettings) pmSettings.onclick = () => { state.page = "Settings"; render(); 
 const pmLogout = document.getElementById("pm-logout");
 if (pmLogout) pmLogout.onclick = handleLogout;
 
+let _pollTimer = null;
+let _pollingNow = false;
+
+function syncRunningPoll() {
+  const hasRunning = (state.tasks || []).some((t) => t.status === "running" || t.status === "starting");
+  if (hasRunning && !_pollTimer) {
+    _pollTimer = setInterval(async () => {
+      if (_pollingNow) return;
+      _pollingNow = true;
+      try { await refreshAll(); } finally { _pollingNow = false; }
+    }, 2000);
+  } else if (!hasRunning && _pollTimer) {
+    clearInterval(_pollTimer);
+    _pollTimer = null;
+  }
+}
+
 connectWebSocket((evt) => {
   state.wsEvents.unshift(evt);
   state.wsEvents = state.wsEvents.slice(0, 30);
@@ -303,7 +320,7 @@ connectWebSocket((evt) => {
       return;
     }
   }
-  refreshAll();
+  refreshAll().then(syncRunningPoll);
 });
 
-refreshAll();
+refreshAll().then(syncRunningPoll);

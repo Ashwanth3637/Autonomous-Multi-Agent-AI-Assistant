@@ -1,5 +1,6 @@
 """Ollama local LLM and embedding provider."""
 import logging
+import os
 from typing import Any, Dict, List, Optional
 import httpx
 from backend.config import settings
@@ -9,14 +10,18 @@ logger = logging.getLogger(__name__)
 
 class OllamaProvider:
     def __init__(self, base_url: Optional[str] = None, default_model: Optional[str] = None):
-        self.base_url = (base_url or settings.OLLAMA_BASE_URL).rstrip("/")
-        self.default_model = default_model or settings.OLLAMA_DEFAULT_MODEL
+        self.base_url = (base_url or os.getenv("OLLAMA_BASE_URL") or settings.OLLAMA_BASE_URL).rstrip("/")
+        self.default_model = default_model or os.getenv("OLLAMA_DEFAULT_MODEL") or settings.OLLAMA_DEFAULT_MODEL
         self.embedding_model = settings.OLLAMA_EMBEDDING_MODEL
+
+    def _headers(self) -> Dict[str, str]:
+        api_key = os.getenv("OLLAMA_API_KEY", "").strip()
+        return {"Authorization": f"Bearer {api_key}"} if api_key else {}
 
     async def check_health(self) -> Dict[str, Any]:
         try:
             async with httpx.AsyncClient(timeout=5.0) as client:
-                resp = await client.get(f"{self.base_url}/api/tags")
+                resp = await client.get(f"{self.base_url}/api/tags", headers=self._headers())
                 resp.raise_for_status()
                 data = resp.json()
                 models = [m.get("name") for m in data.get("models", [])]
@@ -47,7 +52,7 @@ class OllamaProvider:
             payload["format"] = "json"
 
         async with httpx.AsyncClient(timeout=120.0) as client:
-            resp = await client.post(f"{self.base_url}/api/chat", json=payload)
+            resp = await client.post(f"{self.base_url}/api/chat", json=payload, headers=self._headers())
             resp.raise_for_status()
             data = resp.json()
             content = data.get("message", {}).get("content", "")
@@ -64,6 +69,7 @@ class OllamaProvider:
             resp = await client.post(
                 f"{self.base_url}/api/embeddings",
                 json={"model": target_model, "prompt": text},
+                headers=self._headers(),
             )
             resp.raise_for_status()
             data = resp.json()
@@ -86,7 +92,7 @@ class OllamaProvider:
             "options": {"temperature": temperature, "num_predict": 512, "num_ctx": 2048},
         }
         async with httpx.AsyncClient(timeout=120.0) as client:
-            async with client.stream("POST", f"{self.base_url}/api/chat", json=payload) as resp:
+            async with client.stream("POST", f"{self.base_url}/api/chat", json=payload, headers=self._headers()) as resp:
                 resp.raise_for_status()
                 async for line in resp.aiter_lines():
                     if not line:

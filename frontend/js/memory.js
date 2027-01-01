@@ -196,12 +196,12 @@ export function renderMemory(main, state, render, refreshAll) {
       </div>` : ""}
   `;
 
-  document.getElementById("open-add-mem").onclick = () => {
+  main.querySelector("#open-add-mem")?.addEventListener("click", () => {
     modalMode = "add";
     editTarget = null;
-    openMenuId = null;
     renderMemory(main, state, render, refreshAll);
-  };
+    setTimeout(() => document.getElementById("mem-modal-input")?.focus(), 20);
+  });
 
   const closeModal = () => {
     modalMode = null;

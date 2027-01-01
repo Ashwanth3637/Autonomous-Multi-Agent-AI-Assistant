@@ -17,6 +17,7 @@
     { "src": "^/memory(.*)$", "dest": "https://dodo-ai-backend.onrender.com/memory$1" },
     { "src": "^/tools(.*)$", "dest": "https://dodo-ai-backend.onrender.com/tools$1" },
     { "src": "^/agents(.*)$", "dest": "https://dodo-ai-backend.onrender.com/agents$1" },
+    { "src": "^/logs(.*)$", "dest": "https://dodo-ai-backend.onrender.com/logs$1" },
     { "src": "^/settings(.*)$", "dest": "https://dodo-ai-backend.onrender.com/settings$1" },
     { "src": "^/files(.*)$", "dest": "https://dodo-ai-backend.onrender.com/files$1" },
     { "src": "^/health(.*)$", "dest": "https://dodo-ai-backend.onrender.com/health$1" }

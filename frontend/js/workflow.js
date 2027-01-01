@@ -237,7 +237,7 @@ export function renderWorkflow(main, state) {
           </select>
         </div>
       </div>
-      ${visibleGroups.length === 0 ? `<p style="color:var(--muted);margin:0;font-size:13px">No execution runs match the current filter.</p>` : `
+      ${logs.length === 0 ? `<p style="color:var(--muted);margin:0;font-size:13px">No execution events recorded yet.</p>` : visibleGroups.length === 0 ? `<p style="color:var(--muted);margin:0;font-size:13px">No execution runs match the current filter.</p>` : `
         <div style="display:flex;flex-direction:column;gap:10px">
           ${visibleGroups.map((g, idx) => {
             const ts = g.timestamp ? new Date(g.timestamp).toLocaleString() : "Not recorded";
